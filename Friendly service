@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendly Service</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f2f2}
+header{background:#111;color:#fff;padding:15px;text-align:center}
+.logo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo svg{width:80px}
+.container{padding:20px}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 4px 10px rgba(0,0,0,0.15)}
+input{width:100%;padding:12px;margin-top:10px;border-radius:6px;border:1px solid #ccc;font-size:16px}
+button{margin-top:15px;padding:12px 20px;border:none;border-radius:8px;background:#0a84ff;color:white;font-size:16px;cursor:pointer}
+button:hover{opacity:.9}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px}
+.service{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,0.2);cursor:pointer}
+.service:hover{transform:scale(1.05)}
+.emoji{font-size:40px}
+footer{background:#111;color:white;text-align:center;padding:15px}
+.hidden{display:none}
+.orderBox{margin-top:10px;background:#eef5ff;padding:10px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body><header>
+<div class="logo"><!-- Logo with highway + bike + helmet --><svg viewBox="0 0 200 100" fill="none" stroke="white" stroke-width="4">
+<line x1="0" y1="80" x2="200" y2="80" stroke="white" stroke-dasharray="10,10"/>
+<circle cx="60" cy="80" r="10" />
+<circle cx="110" cy="80" r="10" />
+<path d="M60 80 L75 60 L95 60 L110 80" />
+<circle cx="85" cy="50" r="8" />
+</svg><h2>Friendly Service</h2>
+<p>Fast Vehicle & Food Help</p>
+</div>
+</header><div class="container"><!-- Register Page --><div id="registerPage" class="card">
+<h3>Register to Continue</h3>
+<input id="name" placeholder="Enter your name">
+<input id="phone" placeholder="Enter phone number">
+<button onclick="registerUser()">Register</button>
+</div><!-- Home Page --><div id="homePage" class="hidden"><div class="card">
+<h3>Select Vehicle Service</h3>
+<div class="services">
+<div class="service" onclick="order('Bike Service')">
+<div class="emoji">🏍️</div>
+<p>Bike</p>
+</div><div class="service" onclick="order('Scooty Service')">
+<div class="emoji">🛵</div>
+<p>Scooty</p>
+</div><div class="service" onclick="order('Auto Service')">
+<div class="emoji">🛺</div>
+<p>Auto</p>
+</div><div class="service" onclick="order('Car Service')">
+<div class="emoji">🚗</div>
+<p>Car</p>
+</div>
+</div>
+</div><div class="card">
+<h3>Food Delivery</h3>
+<div class="services">
+<div class="service" onclick="order('Biryani Order')">
+<div class="emoji">🍗</div>
+<p>Biryani</p>
+</div><div class="service" onclick="order('Meals Order')">
+<div class="emoji">🍛</div>
+<p>Meals</p>
+</div><div class="service" onclick="order('Tiffin Order')">
+<div class="emoji">🥞</div>
+<p>Tiffin</p>
+</div><div class="service" onclick="order('Tea / Coffee Order')">
+<div class="emoji">☕</div>
+<p>Tea / Coffee</p>
+</div>
+</div>
+</div><div class="card">
+<h3>Your Order</h3>
+<div id="orderResult" class="orderBox">No order placed</div>
+<button onclick="sendWhatsapp()">Send Order on WhatsApp</button>
+</div></div></div><footer>
+Friendly Service Contact: 7013981923
+</footer><script>
+let selectedOrder=""
+
+function registerUser(){
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+
+if(name=="" || phone==""){
+alert("Please enter details")
+return
+}
+
+localStorage.setItem("fs_user",name)
+
+document.getElementById("registerPage").style.display="none"
+document.getElementById("homePage").classList.remove("hidden")
+}
+
+function order(item){
+selectedOrder=item
+
+document.getElementById("orderResult").innerText="Selected: "+item
+}
+
+function sendWhatsapp(){
+if(selectedOrder==""){
+alert("Select service first")
+return
+}
+
+let text="Hello Friendly Service, I want: "+selectedOrder
+let url="https://wa.me/917013981923?text="+encodeURIComponent(text)
+
+window.open(url)
+}
+
+window.onload=function(){
+if(localStorage.getItem("fs_user")){
+
+document.getElementById("registerPage").style.display="none"
+
+document.getElementById("homePage").classList.remove("hidden")
+
+}
+}
+</script></body>
+</html>
